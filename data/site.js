@@ -142,7 +142,7 @@ module.exports = {
       summary: 'Treat breakouts and smooth pitted scarring with a staged, doctor-led plan.',
       benefits: ['Reduces acne scars', 'Improves skin texture', 'Clearer, smoother skin', 'Healthy, natural results'],
       bestFor: ['Acne scars', 'Uneven texture', 'Dull skin'],
-      poster: 'posters/acne-3stage.jpg',
+      poster: 'posters/dr-asim-scar-types.jpg',
       results: ['acne2', 'acne', 'skin'],
     },
     {
@@ -162,7 +162,7 @@ module.exports = {
       summary: 'It’s time to reverse the signs of ageing. Botox softens expression lines for a refreshed, natural look.',
       benefits: ['Softens fine lines', 'Smooths forehead & frown lines', 'Natural-looking results'],
       bestFor: ['Forehead lines', 'Frown lines', 'Early signs of ageing'],
-      poster: 'treatments/botox.jpg',
+      poster: 'posters/dr-asim-botox.jpg',
       results: ['botox'],
     },
     {
@@ -389,6 +389,8 @@ module.exports = {
   // Clinic life gallery on the Doctors page (in /img/posters/)
   clinicPosters: [
     { file: 'meet-dr-asim.jpg', title: 'Meet Dr. Asim Farooq Virk' },
+    { file: 'dr-asim-botox.jpg', title: 'Dr Asim Farooq Virk about Botox treatment' },
+    { file: 'dr-asim-scar-types.jpg', title: 'Dr Asim Farooq Virk about scar types' },
     { file: 'happy-face.jpg', title: 'Dr Asim Virk with a patient' },
     { file: 'consent.jpg', title: 'Consent before every procedure' },
     { file: 'aesthetic-treatments.jpg', title: 'Aesthetic treatments by Dr Asim Virk' },

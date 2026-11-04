@@ -170,6 +170,8 @@ const b3Crops = [
   // [output, source, crop box or null for the whole image, output width]
   ['img/clinic-lounge.jpg', 'clinic-lounge.jpg', { left: 0, top: 180, width: 960, height: 1000 }, 960],
   ['img/posters/training-academy.jpg', 'training-academy.jpg', null, 963],
+  ['img/posters/dr-asim-scar-types.jpg', 'dr-asim-scar-types.jpg', null, 900],
+  ['img/posters/dr-asim-botox.jpg', 'dr-asim-botox.jpg', null, 900],
   ['img/academy-trainers.jpg', 'training-academy.jpg', { left: 500, top: 100, width: 463, height: 360 }, 463],
   ['img/results/botox-before.jpg', 'result-botox-forehead.jpg', { left: 110, top: 100, width: 560, height: 490 }, 560],
   ['img/results/botox-after.jpg', 'result-botox-forehead.jpg', { left: 110, top: 725, width: 560, height: 500 }, 560],
