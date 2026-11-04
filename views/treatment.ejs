@@ -16,6 +16,9 @@
         <a class="offer-banner" href="/offers"><span class="badge badge-offer"><%= offer.badge %></span> <%= offer.text %></a>
       <% } %>
       <p class="lead"><%= t.summary %></p>
+      <% if (price) { %>
+        <p class="t-price"><span><%= price.from ? 'From' : 'Price' %></span> <strong><%= price.label %></strong> <a href="/prices">Full price list</a></p>
+      <% } %>
       <div class="hero-actions">
         <a class="btn btn-primary" href="<%= bookHref %>">Book <%= t.title %></a>
         <a class="btn btn-ghost" href="<%= site.waLink(waText) %>" target="_blank" rel="noopener"><%- include('partials/whatsapp-icon', { size: 18 }) %> Ask on WhatsApp</a>

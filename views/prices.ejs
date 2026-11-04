@@ -1,0 +1,60 @@
+<%- include('partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Transparent pricing</p>
+    <h1>Price List</h1>
+    <p class="lead">Prices for every treatment at <%= site.name %>, in Pakistani rupees. Your doctor confirms the final plan and cost at your consultation.</p>
+    <nav class="price-jump" aria-label="Jump to a category">
+      <% site.priceGroups.forEach(g => { %><a class="chip" href="#<%= g.slug %>"><%= g.title %></a><% }) %>
+    </nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container price-groups">
+    <% site.priceGroups.forEach(g => { %>
+      <section class="price-group reveal" id="<%= g.slug %>" aria-labelledby="<%= g.slug %>-title">
+        <header class="price-group-head">
+          <span class="icon-ring"><%- include('partials/icon', { name: g.icon }) %></span>
+          <h2 id="<%= g.slug %>-title"><%= g.title %></h2>
+        </header>
+        <ul class="price-list">
+          <% g.items.forEach(item => {
+               const t = site.treatmentBySlug[item.treatment];
+               const o = t && site.offerById[t.offer];
+               const price = site.formatPrice(item.price); %>
+            <li>
+              <span class="price-name">
+                <% if (t) { %><a href="/treatments/<%= t.slug %>"><%= item.name %></a><% } else { %><%= item.name %><% } %>
+                <% if (o) { %><a class="badge badge-offer badge-sm" href="/offers"><%= o.badge %></a><% } %>
+              </span>
+              <span class="price-dots" aria-hidden="true"></span>
+              <span class="price-amount"><%= price %><% if (item.unit) { %> <small><%= item.unit %></small><% } %></span>
+              <a class="price-wa" href="<%= site.waLink(site.waAbout(`${item.name} (${price}${item.unit ? ' ' + item.unit : ''})`)) %>" target="_blank" rel="noopener" aria-label="Ask about <%= item.name %> on WhatsApp"><%- include('partials/whatsapp-icon', { size: 16 }) %></a>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    <% }) %>
+  </div>
+  <p class="container price-note">Injectables are priced per ml; how many ml you need is decided at consultation. Offer discounts apply to the listed prices while the offer runs.</p>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="help-box reveal">
+      <div>
+        <p class="script">Not sure?</p>
+        <h2>Ask us for a personal quote</h2>
+        <p>Tell us your concern and we’ll suggest the right treatment and what it will cost.</p>
+      </div>
+      <div class="help-actions">
+        <a class="btn btn-primary" href="/contact">Book a consultation</a>
+        <a class="btn btn-ghost" href="<%= site.waLink(waText) %>" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

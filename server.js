@@ -56,6 +56,7 @@ const pages = {
   '/': { view: 'index', title: 'Skin, Hair & Laser Clinic in DHA Lahore' },
   '/treatments': { view: 'treatments', waText: 'Hi, I need advice on which treatment is right for me.', title: 'Treatments', description: 'HydraFacial, carbon laser, BioRePeel, Botox, RF microneedling, exosomes, hair PRP and laser hair removal in DHA Lahore.' },
   '/doctors': { view: 'doctors', waText: 'Hi, I would like to book a consultation with one of your doctors.', title: 'Our Doctors', description: 'Meet the dermatologists and aesthetic physicians at Ain Aesthetics & Medical Center, Lahore.' },
+  '/prices': { view: 'prices', waText: 'Hi, I would like a price quote for a treatment.', title: 'Price List', description: 'Prices for HydraFacial, carbon laser, laser hair removal, Botox, fillers, PRP, exosomes, IV drips and more at Ain Aesthetics, DHA Lahore.' },
   '/results': { view: 'results', waText: 'Hi, I saw your before & after results. Could you tell me which treatment would suit me?', title: 'Before & After Results', description: 'Real before and after results for acne scars, melasma, Botox and laser hair removal.' },
   '/offers': { view: 'offers', waText: site.waAbout('your current offers'), title: 'Current Offers', description: 'Limited-time offers on hair exosomes, PRP and Botox + RF microneedling.' },
   '/academy': { view: 'academy', waText: site.waAbout(`the ${site.academy.title}`), title: 'Aesthetics Training Academy', description: 'CPD-verified aesthetics training in DHA Lahore: four levels from foundation knowledge to advanced injectables and complication management.', ogImage: 'posters/training-academy.jpg' },
@@ -73,6 +74,7 @@ app.get('/treatments/:slug', (req, res, next) => {
   if (!treatment) return next();
   const offer = site.offerById[treatment.offer];
   res.render('treatment', {
+    price: site.priceFor(treatment.slug),
     waText: offer ? site.waOffer(offer) : site.waAbout(treatment.title),
     title: `${treatment.title} in DHA Lahore`,
     description: treatment.summary,

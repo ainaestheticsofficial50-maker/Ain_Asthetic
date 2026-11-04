@@ -1,4 +1,4 @@
-<% const o = site.offerById[t.offer]; %>
+<% const o = site.offerById[t.offer]; const price = site.priceFor(t.slug); %>
 <a class="t-card reveal" href="/treatments/<%= t.slug %>">
   <span class="t-card-media">
     <img src="/img/<%= t.poster %>" alt="" loading="lazy">
@@ -8,6 +8,7 @@
     <span class="t-card-cat"><%= site.categoryBySlug[t.category].title %></span>
     <h3><%= t.title %></h3>
     <span class="t-card-text"><%= t.summary %></span>
+    <% if (price) { %><span class="t-card-price"><%= price.from ? 'From ' : '' %><%= price.label %></span><% } %>
     <span class="link-arrow">View treatment</span>
   </span>
 </a>

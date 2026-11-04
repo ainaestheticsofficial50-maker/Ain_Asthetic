@@ -260,6 +260,103 @@ module.exports = {
     route: ['Top-notch dermatologist supervision', 'Career progression support', 'Accredited CPD programme', 'Programme guidance available'],
   },
 
+  // ------------------------------------------------------------- Price list
+  // From the clinic's price list, in PKR. `treatment` links a row to its treatment page
+  // (that page then shows the price); `unit` is shown after the price, e.g. "per ml".
+  priceGroups: [
+    {
+      slug: 'facials', title: 'Facials & Peels', icon: 'sparkle',
+      items: [
+        { name: 'HydraFacial', price: 10000, treatment: 'hydrafacial' },
+        { name: 'Aqua Facial', price: 10000 },
+        { name: 'Photo Facial', price: 6000 },
+        { name: 'BioRePeel', price: 25000, treatment: 'biorepeel' },
+        { name: 'Chemical Peel', price: 5000 },
+        { name: 'Glycolic Peel', price: 5000 },
+        { name: 'Mandelic Peel', price: 5000 },
+        { name: 'TCA Cross', price: 10000 },
+      ],
+    },
+    {
+      slug: 'carbon', title: 'Carbon Laser', icon: 'sun',
+      items: [
+        { name: 'Face Carbon', price: 8000, treatment: 'carbon-laser-facial' },
+        { name: 'Neck Carbon', price: 5000 },
+        { name: 'Underarms Carbon', price: 5000 },
+        { name: 'Elbow Carbon', price: 5000 },
+        { name: 'Feet Carbon', price: 5000 },
+        { name: 'Bikini Carbon', price: 8000 },
+      ],
+    },
+    {
+      slug: 'laser', title: 'Laser Hair Removal', icon: 'sun',
+      items: [
+        { name: 'Full Body', price: 25000, treatment: 'laser-hair-removal' },
+        { name: 'Legs', price: 15000, treatment: 'laser-hair-removal' },
+        { name: 'Half Legs', price: 8000, treatment: 'laser-hair-removal' },
+        { name: 'Arms', price: 15000, treatment: 'laser-hair-removal' },
+        { name: 'Half Arms', price: 7000, treatment: 'laser-hair-removal' },
+        { name: 'Face', price: 5000, treatment: 'laser-hair-removal' },
+        { name: 'Underarms', price: 4000, treatment: 'laser-hair-removal' },
+        { name: 'Genital', price: 5000, treatment: 'laser-hair-removal' },
+      ],
+    },
+    {
+      slug: 'injectables', title: 'Botox, Fillers & Injectables', icon: 'face',
+      items: [
+        { name: 'Botox', price: 35000, unit: 'per ml', treatment: 'botox' },
+        { name: 'Baby Botox', price: 20000, unit: 'per ml' },
+        { name: 'Eyebrow Botox', price: 12000 },
+        { name: 'Fillers', price: 25000, unit: 'per ml' },
+        { name: 'Fat Dissolving Injection', price: 10000, unit: 'per ml' },
+        { name: 'Skin Booster', price: 30000 },
+        { name: 'Profhilo', price: 75000 },
+        { name: 'PDRN', price: 70000 },
+      ],
+    },
+    {
+      slug: 'regenerative', title: 'Microneedling, PRP & Exosomes', icon: 'drop',
+      items: [
+        { name: 'RF Microneedling', price: 25000 },
+        { name: 'Face + Neck RF Microneedling', price: 35000 },
+        { name: 'Microneedling (Face)', price: 12000 },
+        { name: 'Mesotherapy', price: 15000 },
+        { name: 'Face PRP', price: 10000, treatment: 'face-prp' },
+        { name: 'PRGF', price: 15000 },
+        { name: 'Face Exosomes (Korean)', price: 50000 },
+      ],
+    },
+    {
+      slug: 'hair', title: 'Hair Restoration', icon: 'hair',
+      items: [
+        { name: 'Hair PRP', price: 10000, treatment: 'hair-prp' },
+        { name: 'Hair Microneedling', price: 12000 },
+        { name: 'Hair Exosomes (Korean)', price: 60000, treatment: 'hair-exosomes' },
+      ],
+    },
+    {
+      slug: 'drips', title: 'IV Drips', icon: 'drop',
+      items: [
+        { name: 'Hydration Drip', price: 7000 },
+        { name: 'Energy Drip', price: 10000 },
+        { name: 'Immunity Drip', price: 10000 },
+        { name: 'Vitamin C Drip', price: 12000 },
+        { name: 'Detox Drip', price: 15000 },
+        { name: 'Iron Drip', price: 15000 },
+        { name: 'Glutathione Drip', price: 25000 },
+      ],
+    },
+    {
+      slug: 'procedures', title: 'Skin Procedures', icon: 'shield',
+      items: [
+        { name: 'Mole Removal', price: 5000 },
+        { name: 'Skin Tag Removal', price: 10000 },
+        { name: 'Tattoo Removal', price: 15000 },
+        { name: 'Lip Tinting', price: 15000 },
+      ],
+    },
+  ],
+
   // ----------------------------------------------------------------- Offers
   // Set `active: false` when an offer ends; it disappears from every page.
   offers: [
@@ -320,6 +417,15 @@ m.treatmentBySlug = Object.fromEntries(m.treatments.map((t) => [t.slug, t]));
 m.resultById = Object.fromEntries(m.results.map((r) => [r.id, r]));
 m.categoryBySlug = Object.fromEntries(m.categories.map((c) => [c.slug, c]));
 m.founder = m.doctors.find((d) => /^Founder/.test(d.position || '')) || m.doctors[0];
+m.formatPrice = (n) => `Rs ${n.toLocaleString('en-US')}`;
+// Price shown on a treatment page: the single linked price, or "From" the lowest of several.
+m.priceFor = (slug) => {
+  const items = m.priceGroups.flatMap((g) => g.items).filter((i) => i.treatment === slug);
+  if (!items.length) return null;
+  const min = Math.min(...items.map((i) => i.price));
+  const unit = items.length === 1 ? items[0].unit : null;
+  return { from: items.length > 1, label: m.formatPrice(min) + (unit ? ` ${unit}` : '') };
+};
 m.waLink = (text) => `https://wa.me/${m.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 // Pre-filled WhatsApp messages name the treatment or deal the visitor was looking at.
 m.waDefault = 'Hi, I would like to book an appointment.';

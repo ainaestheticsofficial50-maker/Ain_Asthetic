@@ -400,6 +400,34 @@ address { font-style: normal; }
 @media (max-width: 980px) { .level-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 620px) { .level-grid { grid-template-columns: 1fr; } }
 
+/* ---------- Price list ---------- */
+.price-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.6rem; }
+.price-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.price-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem .8rem; }
+.price-group-head { display: flex; align-items: center; gap: .9rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.price-group-head h2 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.price-list { list-style: none; margin: 0; padding: 0; }
+.price-list li { display: flex; align-items: center; gap: .6rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+.price-list li:last-child { border-bottom: 0; }
+.price-name { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; color: var(--ink); }
+.price-name a:not(.badge) { color: var(--navy); text-decoration-color: var(--rose-light); text-underline-offset: 3px; }
+.price-dots { flex: 1; min-width: 1rem; border-bottom: 1px dotted #cdbfae; transform: translateY(-.25rem); }
+.price-amount { font-family: var(--serif); font-weight: 600; color: var(--navy); white-space: nowrap; }
+.price-amount small { font-family: var(--sans); font-weight: 400; font-size: .75rem; color: var(--muted); }
+.price-wa {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  color: #128c4b; background: #e9f9ef; transition: background .2s, color .2s;
+}
+.price-wa:hover { background: #25d366; color: #fff; }
+.price-note { margin-top: 1.5rem; text-align: center; font-size: .9rem; color: var(--muted); }
+.t-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .7rem; margin: 0 0 .4rem; }
+.t-price span { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.t-price strong { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); }
+.t-price a { font-size: .9rem; color: var(--rose-text); }
+.t-card-price { font-family: var(--serif); font-weight: 600; color: var(--navy); margin-bottom: .3rem; }
+@media (max-width: 860px) { .price-groups { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .price-group { padding: 1.1rem 1rem .5rem; } .price-wa { width: 44px; height: 44px; } }
+
 /* ---------- Inner page hero ---------- */
 .page-hero {
   padding: clamp(3rem, 8vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem); text-align: center;
