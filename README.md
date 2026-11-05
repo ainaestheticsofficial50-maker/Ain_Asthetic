@@ -47,4 +47,4 @@ add a crop line in `scripts/prepare-assets.js`, run `npm run assets`, then add a
 
 ## Appointment requests
 
-The booking form on `/contact` saves requests to `data/appointments.json`.
+Bookings happen on WhatsApp: `/contact?service=<treatment title>` pre-fills the message with that treatment.

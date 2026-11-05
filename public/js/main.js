@@ -167,27 +167,6 @@ if (dateInput) {
   today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
   dateInput.min = today.toISOString().slice(0, 10);
 }
-const form = document.querySelector('form.form');
-if (form) {
-  form.addEventListener('submit', (e) => {
-    let firstInvalid = null;
-    form.querySelectorAll('[required]').forEach((field) => {
-      const bad = field.type === 'tel' ? !/^[+\d][\d\s-]{9,18}$/.test(field.value.trim()) : field.value.trim().length < 2;
-      field.setAttribute('aria-invalid', String(bad));
-      if (bad && !firstInvalid) firstInvalid = field;
-    });
-    if (firstInvalid) {
-      e.preventDefault();
-      firstInvalid.focus();
-      return;
-    }
-    const btn = form.querySelector('[data-submit]');
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-  });
-  form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
-}
-
 // ---------- Results filter ----------
 const filterNav = document.querySelector('[data-filter]');
 if (filterNav) {

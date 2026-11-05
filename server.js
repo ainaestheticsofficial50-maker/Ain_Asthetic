@@ -1,5 +1,4 @@
 const path = require('path');
-const fs = require('fs/promises');
 const express = require('express');
 const helmet = require('helmet');
 const compression = require('compression');
@@ -11,7 +10,6 @@ const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERC
 // commit SHA keeps it stable across serverless cold starts, so cached files stay valid.
 const assetVersion = (process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 12);
 const PORT = process.env.PORT || 3000;
-const APPOINTMENTS_FILE = path.join(__dirname, 'data', 'appointments.json');
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -32,11 +30,10 @@ app.use(
   })
 );
 app.use(compression());
-app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '30d' : 0 }));
 
 // Pages only change on deploy, so let Vercel's CDN serve them for a day (a new deploy
-// starts with an empty cache). Requests with a query string, e.g. form status, skip it.
+// starts with an empty cache). Requests with a query string, e.g. /contact?service=, skip it.
 app.use((req, res, next) => {
   if (isProd && req.method === 'GET' && !req.url.includes('?')) {
     res.set('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
@@ -60,12 +57,18 @@ const pages = {
   '/results': { view: 'results', waText: 'Hi, I saw your before & after results. Could you tell me which treatment would suit me?', title: 'Before & After Results', description: 'Real before and after results for acne scars, melasma, Botox and laser hair removal.' },
   '/offers': { view: 'offers', waText: site.waAbout('your current offers'), title: 'Current Offers', description: 'Limited-time offers on hair exosomes, PRP and Botox + RF microneedling.' },
   '/academy': { view: 'academy', waText: site.waAbout(`the ${site.academy.title}`), title: 'Aesthetics Training Academy', description: 'CPD-verified aesthetics training in DHA Lahore: four levels from foundation knowledge to advanced injectables and complication management.', ogImage: 'posters/training-academy.jpg' },
-  '/contact': { view: 'contact', title: 'Book an Appointment' },
+  '/contact': { view: 'contact', title: 'Contact Us', description: 'Message Ain Aesthetics on WhatsApp or call 0310-6563444 / 0322-6294982. 20th Plaza, DHA Phase 8, Lahore.' },
 };
+
+// /contact?service=<treatment title> pre-fills the WhatsApp message with that treatment.
+function contactText(service) {
+  const t = site.treatments.find((x) => x.title === service);
+  return t ? { service: t.title, waText: site.waAbout(t.title) } : { waText: site.waDefault };
+}
 
 for (const [route, page] of Object.entries(pages)) {
   app.get(route, (req, res) =>
-    res.render(page.view, { ...page, status: req.query.status, query: req.query })
+    res.render(page.view, { ...page, ...(route === '/contact' && contactText(req.query.service)), query: req.query })
   );
 }
 
@@ -91,47 +94,6 @@ app.get('/treatments/:slug', (req, res, next) => {
 // Old URLs from the first version of the site
 app.get('/about', (req, res) => res.redirect(301, '/doctors'));
 app.get('/services', (req, res) => res.redirect(301, '/treatments'));
-
-function validateAppointment(body) {
-  const clean = (v, max) => String(v || '').trim().slice(0, max);
-  const data = {
-    name: clean(body.name, 80),
-    phone: clean(body.phone, 20),
-    service: clean(body.service, 80),
-    date: clean(body.date, 10),
-    message: clean(body.message, 1000),
-  };
-  const errors = [];
-  if (data.name.length < 2) errors.push('Please enter your name.');
-  if (!/^[+\d][\d\s-]{9,18}$/.test(data.phone)) errors.push('Please enter a valid phone number.');
-  if (data.service && !site.treatments.some((t) => t.title === data.service)) data.service = '';
-  if (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) data.date = '';
-  return { data, errors };
-}
-
-app.post('/contact', async (req, res, next) => {
-  // Honeypot field: real visitors never fill it in.
-  if (req.body.website) return res.redirect('/contact?status=sent');
-
-  const { data, errors } = validateAppointment(req.body);
-  if (errors.length) {
-    return res.status(400).render('contact', { title: pages['/contact'].title, errors, form: data });
-  }
-
-  try {
-    let list = [];
-    try {
-      list = JSON.parse(await fs.readFile(APPOINTMENTS_FILE, 'utf8'));
-    } catch (err) {
-      if (err.code !== 'ENOENT') throw err;
-    }
-    list.push({ ...data, createdAt: new Date().toISOString() });
-    await fs.writeFile(APPOINTMENTS_FILE, JSON.stringify(list, null, 2));
-    res.redirect('/contact?status=sent');
-  } catch (err) {
-    next(err);
-  }
-});
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
