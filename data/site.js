@@ -32,7 +32,7 @@ module.exports = {
     { slug: 'dr-asim-farooq-virk', name: 'Dr. Asim Farooq Virk', position: 'Co-Chairman, Ain Aesthetics & Medical Center', photo: 'doctors/asim.jpg' },
     { slug: 'dr-sadaf-khan', name: 'Dr. Sadaf Khan', position: 'Consultant Dermatologist', photo: 'doctors/sadaf-khan.jpg' },
     { slug: 'dr-aneela-iqbal', name: 'Dr. Aneela Iqbal', position: 'Clinical Dermatologist', photo: 'doctors/aneela-iqbal.jpg' },
-    { slug: 'dr-hamid-elahi-dar', name: 'Dr. Hamid Elahi Dar', position: 'Medical Officer' },
+    { slug: 'dr-hamid-elahi-dar', name: 'Dr. Hamid Elahi Dar', position: 'Medical Officer', photo: 'doctors/hamid-elahi-dar.jpg' },
     { slug: 'dr-nabeel-hussain', name: 'Dr. Nabeel Hussain', position: 'Medical Officer', photo: 'doctors/nabeel-hussain.jpg' },
   ],
 
