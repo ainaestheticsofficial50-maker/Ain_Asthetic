@@ -40,6 +40,8 @@ module.exports = {
   ],
 
   // ------------------------------------------------------------- Treatments
+  // `description` paragraphs show in the Description section of each treatment page;
+  // `priceItems` are price-list item names shown under "<Treatment> Price in Lahore".
   // `icon` keys map to inline SVGs in views/partials/icon.ejs
   categories: [
     { slug: 'skin', title: 'Skin & Facials', icon: 'sparkle', blurb: 'Glow, clarity and texture: facials, peels and targeted skin treatments.' },
@@ -56,6 +58,11 @@ module.exports = {
       category: 'skin',
       title: 'HydraFacial',
       summary: 'Does your skin look dull and tired? A HydraFacial deeply cleanses and hydrates for an instant refresh.',
+      description: [
+        "HydraFacial is a medical-grade facial that cleanses, exfoliates, extracts and hydrates the skin in a single session. Using gentle vortex suction, it lifts dirt, oil and dead skin from the pores, then infuses the skin with hydrating serums. There is no downtime, so you can return to your day straight after the treatment.",
+        "At Ain Aesthetics in Lahore, HydraFacial is a popular choice before weddings and events, and as a regular treatment for dull, dehydrated or congested skin. Your doctor assesses your skin first and adjusts the treatment to your skin type.",
+      ],
+      priceItems: ["HydraFacial", "Aqua Facial"],
       benefits: ['Deep hydration', 'Fresh, glowing skin', 'Clean & refined pores', 'Instant refresh'],
       bestFor: ['Dull, tired-looking skin', 'Dehydrated skin', 'Overall radiance and refresh'],
       poster: 'treatments/hydrafacial.jpg',
@@ -66,6 +73,11 @@ module.exports = {
       category: 'skin',
       title: 'Carbon Laser Facial',
       summary: 'Keep your skin looking healthy and vibrant. The carbon laser facial deep-cleans pores and refines texture.',
+      description: [
+        "The carbon laser facial, often called the carbon peel or Hollywood peel, uses a thin layer of medical carbon lotion and a laser to deep-clean the pores. The carbon draws out oil and impurities, and the laser pulses lift it away, leaving the skin smoother and more even.",
+        "It is well suited to oily skin, enlarged pores and dull or uneven texture. Carbon laser can also be used on the neck, underarms, elbows, feet and bikini area. At our Lahore clinic, a doctor checks your skin before the treatment and explains the aftercare.",
+      ],
+      priceItems: ["Face Carbon", "Neck Carbon", "Underarms Carbon", "Elbow Carbon", "Feet Carbon", "Bikini Carbon"],
       benefits: ['Detoxify', 'Rejuvenate', 'Protect'],
       bestFor: ['Oily skin', 'Enlarged pores', 'Improving skin texture'],
       poster: 'treatments/carbon-laser.jpg',
@@ -76,6 +88,11 @@ module.exports = {
       category: 'skin',
       title: 'BioRePeel',
       summary: 'Advanced skin rejuvenation with BioRePeel, a 35% TCA biostimulating, revitalising peel.',
+      description: [
+        "BioRePeel is a biostimulating peel based on 35% TCA combined with vitamins, amino acids and other active ingredients. Unlike traditional TCA peels, it works in the deeper layers of the skin with little visible peeling, so most people return to normal activities quickly.",
+        "BioRePeel is used for dull or uneven skin, pigmentation, acne marks and early signs of ageing. At Ain Aesthetics in Lahore, your doctor decides whether BioRePeel suits your skin and how many sessions you are likely to need.",
+      ],
+      priceItems: ["BioRePeel"],
       benefits: ['Glow', 'Smoother texture', 'Reduced pigmentation', 'Faded acne marks'],
       bestFor: ['Dull or uneven skin', 'Pigmentation', 'Acne marks'],
       poster: 'treatments/biorepeel.jpg',
@@ -85,6 +102,11 @@ module.exports = {
       category: 'skin',
       title: 'Acne & Acne Scars',
       summary: 'Treat breakouts and smooth pitted scarring with a staged, doctor-led plan.',
+      description: [
+        "Acne and acne scar treatment at Ain Aesthetics is a staged, doctor-led plan. Active acne is controlled first, then scars are treated with procedures matched to the scar type, such as ice-pick, boxcar or rolling scars. Options include chemical peels, TCA Cross, microneedling and RF microneedling.",
+        "Because every case is different, your doctor examines your skin, explains which scars respond to which treatment and sets realistic expectations before you start. Most acne scar plans in Lahore need several sessions spaced a few weeks apart.",
+      ],
+      priceItems: ["Chemical Peel", "TCA Cross", "Microneedling (Face)", "RF Microneedling"],
       benefits: ['Reduces acne scars', 'Improves skin texture', 'Clearer, smoother skin', 'Healthy, natural results'],
       bestFor: ['Acne scars', 'Uneven texture', 'Dull skin'],
       poster: 'posters/dr-asim-scar-types.jpg',
@@ -95,6 +117,11 @@ module.exports = {
       category: 'skin',
       title: 'Melasma & Pigmentation',
       summary: 'Fade melasma, dark spots and uneven tone for clearer, brighter, healthier skin.',
+      description: [
+        "Melasma and pigmentation treatment targets dark patches, sun spots and uneven skin tone. Depending on your skin, your doctor may combine medical-grade peels such as glycolic or mandelic peels, photo facials and a home skincare routine with daily sun protection.",
+        "Melasma is common in Pakistan's strong sun and often returns without proper care, so treatment focuses on both fading the pigment and keeping it under control. At our Lahore clinic, the plan is set after a skin assessment.",
+      ],
+      priceItems: ["Chemical Peel", "Glycolic Peel", "Mandelic Peel", "Photo Facial"],
       benefits: ['Clearer skin', 'Brighter tone', 'Healthier-looking skin'],
       bestFor: ['Melasma', 'Dark spots', 'Uneven skin tone'],
       poster: 'posters/melasma-results.jpg',
@@ -105,6 +132,11 @@ module.exports = {
       category: 'anti-ageing',
       title: 'Botox',
       summary: 'It’s time to reverse the signs of ageing. Botox softens expression lines for a refreshed, natural look.',
+      description: [
+        "Botox is a quick injectable treatment that relaxes the muscles that cause expression lines. It is most often used for forehead lines, frown lines between the eyebrows and crow's feet around the eyes. The treatment takes minutes and results usually appear within a few days.",
+        "At Ain Aesthetics in Lahore, Botox is given by our doctors, who aim for a refreshed, natural look rather than a frozen one. Baby Botox, a lighter dose for subtle results, and eyebrow Botox for a gentle brow lift are also available.",
+      ],
+      priceItems: ["Botox", "Baby Botox", "Eyebrow Botox"],
       benefits: ['Softens fine lines', 'Smooths forehead & frown lines', 'Natural-looking results'],
       bestFor: ['Forehead lines', 'Frown lines', 'Early signs of ageing'],
       poster: 'posters/dr-asim-botox.jpg',
@@ -115,6 +147,11 @@ module.exports = {
       category: 'anti-ageing',
       title: 'Botox + RF Microneedling',
       summary: 'A combined treatment to lift, tighten and rejuvenate, smoothing lines while improving firmness and texture.',
+      description: [
+        "Botox + RF microneedling combines two treatments in one plan. Botox softens expression lines, while RF microneedling uses fine needles and radiofrequency energy to stimulate collagen, tightening the skin and improving texture.",
+        "The combination suits fine lines and wrinkles, mild skin laxity and uneven texture. At our Lahore clinic, your doctor plans the timing and number of sessions after assessing your skin.",
+      ],
+      priceItems: ["Botox", "RF Microneedling"],
       benefits: ['Lift', 'Tighten', 'Rejuvenate'],
       bestFor: ['Fine lines & wrinkles', 'Skin laxity', 'Uneven texture'],
       poster: 'treatments/botox-rf.jpg',
@@ -125,6 +162,11 @@ module.exports = {
       category: 'anti-ageing',
       title: 'Exosome Therapy (Exovex)',
       summary: 'Exovex 12 Billion exosomes to restore, rejuvenate and regenerate skin and hair.',
+      description: [
+        "Exosome therapy uses exosomes, tiny messengers that cells use to communicate, to support skin repair and rejuvenation. Exovex delivers 12 billion exosomes and is used to restore tired, ageing skin and to support hair health.",
+        "Exosomes are often combined with microneedling so they reach deeper into the skin. At Ain Aesthetics in Lahore, your doctor recommends exosome therapy as part of a plan for your skin or hair concern.",
+      ],
+      priceItems: ["Face Exosomes (Korean)"],
       benefits: ['Healthier skin', 'Stronger hair', 'Cellular repair', 'Natural glow'],
       bestFor: ['Tired, ageing skin', 'Skin repair', 'Thinning hair'],
       poster: 'treatments/exosomes.jpg',
@@ -134,6 +176,11 @@ module.exports = {
       category: 'anti-ageing',
       title: 'Face PRP',
       summary: 'Platelet-rich plasma from your own blood to revitalise skin with natural, gradual results.',
+      description: [
+        "Face PRP (platelet-rich plasma) uses a small sample of your own blood. It is processed to concentrate the platelets and growth factors, then applied to or injected into the skin to support natural renewal. Because it comes from your own body, it is a natural approach to rejuvenation.",
+        "Face PRP is used for dull skin, texture concerns and early signs of ageing, and results build gradually over several sessions. At our Lahore clinic, PRGF, a related growth-factor treatment, is also available.",
+      ],
+      priceItems: ["Face PRP", "PRGF"],
       benefits: ['Revitalised skin', 'Natural glow', 'Uses your own plasma'],
       bestFor: ['Dull skin', 'Texture concerns', 'Natural rejuvenation'],
       poster: 'treatments/prp.jpg',
@@ -144,6 +191,11 @@ module.exports = {
       category: 'hair',
       title: 'Hair PRP',
       summary: 'Regrow, strengthen, restore. PRP for hair targets thinning and hair fall at the root.',
+      description: [
+        "Hair PRP uses platelet-rich plasma from your own blood, injected into the scalp to support the hair follicles. It is one of the most common treatments for hair fall and thinning hair in both men and women.",
+        "Results build over a course of sessions, usually a few weeks apart, and PRP is often combined with hair microneedling. At Ain Aesthetics in Lahore, your doctor first looks for the cause of your hair loss and plans the course with you.",
+      ],
+      priceItems: ["Hair PRP", "Hair Microneedling"],
       benefits: ['Reduces hair fall', 'Boosts growth', 'Thicker & stronger hair'],
       bestFor: ['Hair fall', 'Thinning hair', 'Weak hair'],
       poster: 'treatments/hair-prp.jpg',
@@ -155,6 +207,11 @@ module.exports = {
       category: 'hair',
       title: 'Hair Exosomes',
       summary: 'Your hair needs a boost: advanced hair regeneration for stronger, fuller, healthier hair.',
+      description: [
+        "Hair exosome therapy is an advanced treatment for thinning hair and hair fall. Exosomes carry growth signals that support the scalp and hair follicles, helping hair look fuller and healthier over time.",
+        "It is suited to hair thinning, weak or dull hair and scalp revitalisation, and can be used alone or alongside PRP. At our Lahore clinic, your doctor assesses your scalp before recommending a plan.",
+      ],
+      priceItems: ["Hair Exosomes (Korean)"],
       benefits: ['Supports healthier-looking hair', 'Helps improve hair appearance', 'Promotes a fuller-looking scalp'],
       bestFor: ['Hair thinning', 'Weak or dull hair', 'Scalp revitalisation'],
       poster: 'treatments/hair-exosomes.jpg',
@@ -165,6 +222,11 @@ module.exports = {
       category: 'laser',
       title: 'Laser Hair Removal',
       summary: 'Time to switch to laser: painless, quick and precise hair removal for face and body.',
+      description: [
+        "Laser hair removal uses laser energy to target the hair follicle and reduce hair growth over time. It is quick, precise and suitable for most areas, including the face and upper lip, underarms, arms, legs, back and bikini area.",
+        "Hair grows in cycles, so a course of sessions spaced a few weeks apart gives the best long-lasting results. At Ain Aesthetics in Lahore, sessions are planned by our doctors, with full-body and single-area options.",
+      ],
+      priceItems: ["Full Body", "Legs", "Half Legs", "Arms", "Half Arms", "Face", "Underarms", "Genital"],
       benefits: ['Reduces hair growth', 'Smooth & soft skin', 'Long-lasting results', 'Safe & effective'],
       bestFor: ['Upper lip & face', 'Underarms', 'Back, arms & legs'],
       poster: 'treatments/laser-upper-lip.jpg',
@@ -437,6 +499,7 @@ m.priceFor = (slug) => {
   const unit = items.length === 1 ? items[0].unit : null;
   return { from: items.length > 1, label: m.formatPrice(min) + (unit ? ` ${unit}` : '') };
 };
+m.priceItem = (name) => m.priceGroups.flatMap((g) => g.items).find((i) => i.name === name);
 m.waLink = (text) => `https://wa.me/${m.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 // Pre-filled WhatsApp messages name the treatment or deal the visitor was looking at.
 m.waDefault = 'Hi, I would like to book an appointment.';

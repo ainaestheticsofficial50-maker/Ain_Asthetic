@@ -47,6 +47,33 @@
   </div>
 </section>
 
+<% if (t.description) { %>
+<section class="section t-desc">
+  <div class="container t-desc-inner reveal">
+    <p class="eyebrow">Description</p>
+    <h2>About <%= t.title %></h2>
+    <% t.description.forEach(p => { %><p><%= p %></p><% }) %>
+
+    <h2><%= t.title %> Price in Lahore</h2>
+    <% if (price) { %>
+      <p><%= t.title %> at <%= site.shortName %> in Lahore <%= price.from ? 'starts from' : 'costs' %> <strong><%= price.label %></strong>. Your doctor confirms the final plan and cost at your consultation.</p>
+    <% } else { %>
+      <p>The cost of treatment for <%= t.title %> in Lahore depends on your skin, the severity of the concern and how many sessions you need. Your doctor gives you an exact quote after your consultation.</p>
+    <% } %>
+    <% const items = (t.priceItems || []).map(n => site.priceItem(n)).filter(Boolean); %>
+    <% if (items.length > 1 || (!price && items.length)) { %>
+      <ul class="t-desc-prices">
+        <% items.forEach(i => { %><li><span><%= i.name %></span><strong><%= site.formatPrice(i.price) %><% if (i.unit) { %> <small><%= i.unit %></small><% } %></strong></li><% }) %>
+      </ul>
+    <% } %>
+    <% if (offer) { %>
+      <p class="t-desc-offer"><span class="badge badge-offer"><%= offer.badge %></span> <%= offer.text %></p>
+    <% } %>
+    <p><a class="link-arrow" href="/prices">See the full price list</a></p>
+  </div>
+</section>
+<% } %>
+
 <% if (results.length) { %>
 <section class="section section-tint">
   <div class="container">
