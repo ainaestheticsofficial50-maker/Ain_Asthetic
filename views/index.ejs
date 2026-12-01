@@ -12,7 +12,7 @@
         <a class="btn btn-ghost" href="/treatments">Explore treatments</a>
       </div>
       <ul class="hero-stats">
-        <li><strong><%= Math.max(...site.doctors.filter(d => d.experience).map(d => d.experience)) %> yrs</strong><span>Senior dermatologist experience</span></li>
+        <li><strong><%= site.doctors.length %></strong><span>Doctors, led by dermatologists</span></li>
         <li><strong><%= site.treatments.length %>+</strong><span>Skin, hair &amp; laser treatments</span></li>
         <li><strong>CPD</strong><span>Verified training academy</span></li>
       </ul>

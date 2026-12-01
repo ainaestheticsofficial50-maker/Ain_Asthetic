@@ -4,14 +4,14 @@
   <div class="container">
     <p class="eyebrow">Our team</p>
     <h1>Meet Our Doctors</h1>
-    <p class="lead">Dermatologists and aesthetic physicians trained in Pakistan and the UK, caring for your skin and hair with honesty and expertise.</p>
+    <p class="lead">Dermatologists and physicians caring for your skin and hair with honesty and expertise.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="container doc-list">
+  <div class="container doc-grid stagger">
     <% site.doctors.forEach(d => { %>
-      <%- include('partials/doctor-card', { d, full: true }) %>
+      <%- include('partials/doctor-card', { d }) %>
     <% }) %>
   </div>
 </section>

@@ -172,6 +172,8 @@ const b3Crops = [
   ['img/posters/training-academy.jpg', 'training-academy.jpg', null, 963],
   ['img/posters/dr-asim-scar-types.jpg', 'dr-asim-scar-types.jpg', null, 900],
   ['img/posters/dr-asim-botox.jpg', 'dr-asim-botox.jpg', null, 900],
+  ['img/doctors/nabeel-hussain.jpg', 'dr-nabeel-hussain.jpg', { left: 0, top: 0, width: 720, height: 900 }, 580],
+  ['img/doctors/aneela-iqbal.jpg', 'dr-aneela-iqbal.jpg', { left: 30, top: 180, width: 560, height: 700 }, 560],
   ['img/academy-trainers.jpg', 'training-academy.jpg', { left: 500, top: 100, width: 463, height: 360 }, 463],
   ['img/results/botox-before.jpg', 'result-botox-forehead.jpg', { left: 110, top: 100, width: 560, height: 490 }, 560],
   ['img/results/botox-after.jpg', 'result-botox-forehead.jpg', { left: 110, top: 725, width: 560, height: 500 }, 560],

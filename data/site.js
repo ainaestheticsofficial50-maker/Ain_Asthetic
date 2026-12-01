@@ -25,73 +25,15 @@ module.exports = {
   },
 
   // ---------------------------------------------------------------- Doctors
-  // The doctor whose `position` starts with "Founder" is named in the home hero.
-  // `position`, `experience`, `photo`, `credentials` and `focus` are optional;
-  // doctors without a photo show initials.
+  // Name and title only, as sent by the clinic. The doctor whose `position` starts with
+  // "Founder" is named in the home hero. Doctors without a `photo` show initials.
   doctors: [
-    {
-      slug: 'dr-ghulam-sughra',
-      name: 'Dr. Ghulam Sughra',
-      position: 'Founder & Chairperson',
-      role: 'Dermatologist & Aesthetic Physician',
-      photo: 'doctors/ghulam-sughra.jpg',
-      credentials: [
-        'MBBS, RMP',
-        'MRCP (UK – London), MRCP (UK – Edinburgh)',
-        'FCPS (Pakistan), MS (Dermatology)',
-        'CHPE (Karachi, Pakistan)',
-        'Certified in Aesthetic Medicine & Cosmetology',
-        'Certified CFRC & ICC Provider',
-      ],
-      focus: ['Dermatology', 'Aesthetic medicine', 'Cosmetology'],
-      bio: 'Dr. Ghulam Sughra founded Ain Aesthetics. A dermatologist with qualifications from Pakistan and the UK, she is certified in aesthetic medicine and cosmetology and oversees the standard of care across the clinic.',
-    },
-    {
-      slug: 'dr-asim-farooq-virk',
-      name: 'Dr. Asim Farooq Virk',
-      position: 'Co-Chairman',
-      role: 'Aesthetic Physician',
-      experience: 7,
-      photo: 'doctors/asim.jpg',
-      credentials: [
-        'MBBS (Kyrgyzstan), Physical Medicine (Pakistan), MPH (Pakistan)',
-        'Diploma in Aesthetics (UK)',
-        'Ventusa Therapist (London)',
-        'Senior Aesthetics Practical Demonstrator, LIST University',
-        'CPD Trainer for Aesthetics Protocol',
-      ],
-      focus: ['Skin rejuvenation', 'Acne scars', 'Hair restoration', 'Microneedling'],
-      bio: 'Dr. Asim leads treatment planning at Ain Aesthetics, from first consultation to follow-up. His approach: understand your concern properly, recommend only what you need, and deliver natural-looking results.',
-    },
-    {
-      slug: 'dr-sadaf-khan',
-      name: 'Dr. Sadaf Khan',
-      role: 'Dermatologist',
-      experience: 13,
-      photo: 'doctors/sadaf-khan.jpg',
-      credentials: ['MBBS, MCPS'],
-      focus: ['Skin health', 'Anti-ageing care', 'Hair solutions', 'Aesthetic treatments'],
-      bio: 'A dermatologist with 13 years of experience in skin and hair, Dr. Sadaf Khan brings deep clinical expertise to every concern.',
-    },
-    {
-      slug: 'dr-aneela-iqbal',
-      name: 'Dr. Aneela Iqbal',
-      role: 'Clinical Dermatologist',
-      experience: 5,
-      credentials: [
-        'MBBS, FCPS',
-        'Former Registrar, Shalimar Medical & Dental College',
-        'CPD Trainer',
-      ],
-      bio: 'A clinical dermatologist with 5 years of experience, Dr. Aneela Iqbal previously served as a Registrar at Shalimar Medical & Dental College and is a CPD trainer.',
-    },
-    {
-      slug: 'dr-hamid-elahi-dar',
-      name: 'Dr. Hamid Elahi Dar',
-      role: 'Aesthetic Physician',
-      credentials: ['MBBS, RMP', 'BLS, ALS', 'Diploma in Aesthetics (AAA)'],
-      bio: 'An aesthetic physician with a Diploma in Aesthetics (AAA), Dr. Hamid Elahi Dar is certified in Basic and Advanced Life Support.',
-    },
+    { slug: 'dr-ghulam-sughra', name: 'Dr. Ghulam Sughra', position: 'Founder & Chairperson, Ain Aesthetics & Medical Center', photo: 'doctors/ghulam-sughra.jpg' },
+    { slug: 'dr-asim-farooq-virk', name: 'Dr. Asim Farooq Virk', position: 'Co-Chairman, Ain Aesthetics & Medical Center', photo: 'doctors/asim.jpg' },
+    { slug: 'dr-sadaf-khan', name: 'Dr. Sadaf Khan', position: 'Consultant Dermatologist', photo: 'doctors/sadaf-khan.jpg' },
+    { slug: 'dr-aneela-iqbal', name: 'Dr. Aneela Iqbal', position: 'Clinical Dermatologist', photo: 'doctors/aneela-iqbal.jpg' },
+    { slug: 'dr-hamid-elahi-dar', name: 'Dr. Hamid Elahi Dar', position: 'Medical Officer' },
+    { slug: 'dr-nabeel-hussain', name: 'Dr. Nabeel Hussain', position: 'Medical Officer', photo: 'doctors/nabeel-hussain.jpg' },
   ],
 
   // ------------------------------------------------------------- Treatments

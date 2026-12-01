@@ -33,7 +33,7 @@
     },
     medicalSpecialty: ['Dermatology', 'PlasticSurgery'],
     sameAs: ['https://www.instagram.com/' + site.instagram],
-    employee: site.doctors.map(d => ({ '@type': 'Physician', name: d.name, jobTitle: d.role }))
+    employee: site.doctors.map(d => ({ '@type': 'Physician', name: d.name, jobTitle: d.position }))
   }).replace(/</g, '\\u003c') %>
   </script>
 </head>

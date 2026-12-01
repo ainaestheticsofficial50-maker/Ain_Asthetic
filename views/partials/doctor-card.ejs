@@ -5,26 +5,9 @@
     <% } else { %>
       <span class="doc-initials" aria-hidden="true"><%= d.name.replace(/^Dr\.?\s*/, '').split(/\s+/).slice(0, 2).map(w => w[0]).join('') %></span>
     <% } %>
-    <% if (d.experience) { %>
-      <span class="doc-exp"><strong><%= d.experience %></strong> years<br>experience</span>
-    <% } %>
   </div>
   <div class="doc-body">
-    <% if (d.position) { %><p class="doc-position"><%= d.position %></p><% } %>
     <h3><%= d.name %></h3>
-    <p class="doc-role"><%= d.role %></p>
-    <% if (locals.full) { %>
-      <p><%= d.bio %></p>
-      <% if (d.credentials) { %>
-        <ul class="doc-creds">
-          <% d.credentials.forEach(c => { %><li><%= c %></li><% }) %>
-        </ul>
-      <% } %>
-      <% if (d.focus) { %>
-        <ul class="tag-list">
-          <% d.focus.forEach(f => { %><li><%= f %></li><% }) %>
-        </ul>
-      <% } %>
-    <% } %>
+    <p class="doc-role"><%= d.position %></p>
   </div>
 </article>
