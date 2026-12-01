@@ -561,12 +561,7 @@ address { font-style: normal; }
 }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(192,122,95,.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(192,122,95,0); } }
 
-.chip-nav {
-  position: sticky; top: var(--header-h); z-index: 40;
-  background: rgba(248, 243, 236, .96); border-bottom: 1px solid var(--line);
-  transition: top .35s var(--ease);
-}
-html.header-hidden .chip-nav { top: 0; }
+.chip-nav { background: rgba(248, 243, 236, .96); border-bottom: 1px solid var(--line); }
 .chip-nav-inner { display: flex; gap: .6rem; overflow-x: auto; padding: .8rem 0; scrollbar-width: none; justify-content: center; }
 .chip-nav-inner::-webkit-scrollbar { display: none; }
 .chip {
@@ -634,7 +629,7 @@ html.header-hidden .chip-nav { top: 0; }
   .t-card:hover .t-card-media img { transform: scale(1.05); }
 }
 
-.cat-section { scroll-margin-top: calc(var(--header-h) + 60px); }
+.cat-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .cat-section-head { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 2rem; }
 .cat-section-head h2 { margin: 0 0 .2rem; }
 .cat-section-head p { margin: 0; color: var(--muted); }
