@@ -101,9 +101,6 @@ app.get('/robots.txt', (req, res) => {
 
 app.get('/favicon.ico', (req, res) => res.redirect(301, '/img/favicon.png'));
 
-// Date of this deploy, so search engines see when pages last changed.
-const buildDate = new Date().toISOString().slice(0, 10);
-
 // Sitemap in the order a visitor would explore the site: home, treatments (grouped by
 // category), then prices, offers, results, doctors, academy and contact.
 // /site-map shows the same list to visitors.
@@ -134,12 +131,14 @@ function sitemapSections() {
 }
 
 app.get('/sitemap.xml', (req, res) => {
-  const urls = sitemapSections().flatMap((sec) => sec.urls).map((u) => `  <url>
-    <loc>${xmlEscape(site.url + u.path)}</loc>
-    <lastmod>${buildDate}</lastmod>
+  // Main pages first, then every treatment page (new treatments are added automatically).
+  const paths = [
+    '/', '/treatments', '/prices', '/doctors', '/results', '/offers', '/academy', '/contact', '/site-map',
+    ...site.treatments.map((t) => `/treatments/${t.slug}`),
+  ];
+  const urls = paths.map((p) => `  <url>
+    <loc>${xmlEscape(site.url + p)}</loc>
   </url>`);
-  // The site-wide CSP blocks the inline styles/script Chrome's XML viewer uses, which makes
-  // the file render as a wall of text. Nothing on this response needs them blocked.
   res.set('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
