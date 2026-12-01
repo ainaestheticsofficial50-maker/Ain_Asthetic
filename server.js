@@ -80,7 +80,7 @@ app.get('/treatments/:slug', (req, res, next) => {
   res.render('treatment', {
     price: site.priceFor(treatment.slug),
     waText: offer ? site.waOffer(offer) : site.waAbout(treatment.title),
-    title: `${treatment.title} in DHA Lahore`,
+    title: `${treatment.title} in Lahore`,
     description: treatment.summary,
     ogImage: treatment.poster,
     treatment,
