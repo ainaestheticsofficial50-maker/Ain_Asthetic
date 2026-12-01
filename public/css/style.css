@@ -25,7 +25,7 @@
   --ease: cubic-bezier(.22, .61, .36, 1);
   --header-h: 78px;
   --gutter: 16px;
-  --section-y: clamp(3.5rem, 8vw, 6rem);
+  --section-y: clamp(2.5rem, 5vw, 4rem);
 }
 
 /* ---------- Base ---------- */
@@ -237,7 +237,7 @@ address { font-style: normal; }
 .section { padding: var(--section-y) 0; }
 .section-tint { background: var(--cream-2); }
 .section-navy { background: var(--navy); }
-.section-head { text-align: center; max-width: 42rem; margin: 0 auto clamp(2rem, 5vw, 3.5rem); }
+.section-head { text-align: center; max-width: 42rem; margin: 0 auto clamp(1.5rem, 3.5vw, 2.5rem); }
 .section-head p:last-child:not(.eyebrow) { color: var(--muted); }
 .section-head-light h2 { color: #fff; }
 .section-head-light .eyebrow { color: var(--rose-light); }
@@ -474,14 +474,15 @@ address { font-style: normal; }
 
 /* ---------- Inner page hero ---------- */
 .page-hero {
-  padding: clamp(3rem, 8vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem); text-align: center;
+  padding: clamp(2rem, 5vw, 3.25rem) 0 clamp(1.75rem, 4vw, 2.75rem); text-align: center;
   background: linear-gradient(180deg, #fff, var(--cream)); border-bottom: 1px solid var(--line);
 }
 .page-hero > .container > * { animation: rise .8s var(--ease) both; }
 .page-hero > .container > :nth-child(2) { animation-delay: .08s; }
 .page-hero > .container > :nth-child(3) { animation-delay: .16s; }
 .page-hero .lead { margin-inline: auto; }
-.page-hero-tall { padding: clamp(5rem, 12vw, 8rem) 0; }
+.page-hero > .container > :last-child { margin-bottom: 0; }
+.page-hero-tall { padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 3rem); align-items: start; }
@@ -630,7 +631,7 @@ address { font-style: normal; }
 }
 
 .cat-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
-.cat-section-head { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 2rem; }
+.cat-section-head { display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1.5rem; }
 .cat-section-head h2 { margin: 0 0 .2rem; }
 .cat-section-head p { margin: 0; color: var(--muted); }
 
