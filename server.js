@@ -51,7 +51,7 @@ app.use((req, res, next) => {
 });
 
 const pages = {
-  '/': { view: 'index', fullTitle: 'Ain Aesthetics & Medical Center | Skin, Hair & Laser Clinic in DHA Lahore', title: 'Skin, Hair & Laser Clinic in DHA Lahore', description: 'Ain Aesthetics & Medical Center, DHA Phase 8 Lahore: doctor-led HydraFacial, Botox, fillers, laser hair removal, PRP, exosomes and acne scar treatment. Call or WhatsApp 0310-6563444.' },
+  '/': { view: 'index', fullTitle: 'Ain Aesthetics & Medical Center | Skin, Hair & Laser Clinic in Lahore', title: 'Skin, Hair & Laser Clinic in Lahore', description: 'Dermatologist-led skin care, laser hair removal, HydraFacial, Botox and fillers, acne scar and pigmentation treatment, hair loss PRP and exosomes, and anti-ageing care at Ain Aesthetics & Medical Center.' },
   '/treatments': { view: 'treatments', waText: 'Hi, I need advice on which treatment is right for me.', title: 'Treatments', description: 'HydraFacial, carbon laser, BioRePeel, Botox, RF microneedling, exosomes, hair PRP and laser hair removal in DHA Lahore.' },
   '/doctors': { view: 'doctors', waText: 'Hi, I would like to book a consultation with one of your doctors.', title: 'Our Doctors', description: 'Meet the dermatologists and aesthetic physicians at Ain Aesthetics & Medical Center, Lahore.' },
   '/prices': { view: 'prices', waText: 'Hi, I would like a price quote for a treatment.', title: 'Price List', description: 'Prices for HydraFacial, carbon laser, laser hair removal, Botox, fillers, PRP, exosomes, IV drips and more at Ain Aesthetics, DHA Lahore.' },

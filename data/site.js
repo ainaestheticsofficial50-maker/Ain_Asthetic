@@ -407,6 +407,14 @@ m.structuredData = (page) => {
       })),
     },
   ];
+  if (page && page.path === '/') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: m.faqs.map((f) => ({
+        '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
   const t = page && page.treatment;
   if (t) {
     graph.push({
@@ -432,5 +440,60 @@ m.priceFor = (slug) => {
 m.waLink = (text) => `https://wa.me/${m.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 // Pre-filled WhatsApp messages name the treatment or deal the visitor was looking at.
 m.waDefault = 'Hi, I would like to book an appointment.';
+
+// Home page FAQ. Answers are built from the data above so prices, numbers and offers
+// stay correct; the same text feeds the FAQPage structured data.
+m.faqs = (() => {
+  const price = (name) => {
+    const item = m.priceGroups.flatMap((g) => g.items).find((i) => i.name === name);
+    return item ? m.formatPrice(item.price) + (item.unit ? ` ${item.unit}` : '') : '';
+  };
+  const laser = m.priceGroups.find((g) => g.slug === 'laser').items;
+  const sorted = [...laser].sort((a, b) => a.price - b.price);
+  const cheapest = sorted[0];
+  const dearest = sorted[sorted.length - 1];
+  const dermatologists = m.doctors.filter((d) => /Dermatologist/.test(d.position)).map((d) => d.name);
+  const list = [
+    {
+      q: `Where is ${m.shortName} located?`,
+      a: `${m.name} is at ${m.address.lines.join(', ')}. You can open the location in Google Maps from our contact page.`,
+    },
+    {
+      q: 'How do I book an appointment?',
+      a: `Message us on WhatsApp or call ${m.phones.join(' or ')}. Tell us your concern and we will confirm a time for your consultation.`,
+    },
+    {
+      q: 'Who performs the treatments?',
+      a: `Treatments are planned and performed by our doctors, led by founder ${m.founder.name}, with dermatologists ${dermatologists.join(' and ')}.`,
+    },
+    {
+      q: 'What treatments do you offer?',
+      a: `We treat skin, anti-ageing, hair loss and unwanted hair, including HydraFacial, carbon laser facial, chemical peels, Botox, fillers, RF microneedling, PRP, exosomes, laser hair removal and IV drips.`,
+    },
+    {
+      q: 'How much does laser hair removal cost?',
+      a: `Laser hair removal ranges from ${m.formatPrice(cheapest.price)} (${cheapest.name.toLowerCase()}) to ${m.formatPrice(dearest.price)} (${dearest.name.toLowerCase()}). See the price list for every area.`,
+    },
+    {
+      q: 'How much do HydraFacial and Botox cost?',
+      a: `HydraFacial is ${price('HydraFacial')} and Botox is ${price('Botox')}. Your doctor confirms the final plan and cost at your consultation.`,
+    },
+    {
+      q: 'Do I need a consultation before treatment?',
+      a: 'Yes. Your doctor first assesses your skin or hair, explains the plan and aftercare, and you sign consent only when you are comfortable.',
+    },
+    {
+      q: 'Do you offer aesthetics training?',
+      a: `Yes. The ${m.academy.title} runs ${m.academy.levels.length} CPD-verified levels, from foundation knowledge to advanced injectables and complication management.`,
+    },
+  ];
+  if (m.activeOffers.length) {
+    list.splice(6, 0, {
+      q: 'Are there any discounts right now?',
+      a: `Current offers: ${m.activeOffers.map((o) => `${o.badge} ${o.title}`).join(', ')}.`,
+    });
+  }
+  return list;
+})();
 m.waAbout = (subject) => `Hi, I need info about ${subject}. Could you share the details?`;
 m.waOffer = (o) => m.waAbout(`the ${o.title} offer (${o.badge})`);

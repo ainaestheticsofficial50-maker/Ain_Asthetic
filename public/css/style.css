@@ -429,6 +429,25 @@ address { font-style: normal; }
 @media (max-width: 860px) { .price-groups { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .price-group { padding: 1.1rem 1rem .5rem; } .price-wa { width: 44px; height: 44px; } }
 
+/* ---------- FAQ ---------- */
+.faq-wrap { max-width: 860px; }
+.faq-list { display: grid; gap: .8rem; }
+.faq { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); transition: border-color .2s, box-shadow .2s; }
+.faq[open] { border-color: var(--rose-light); box-shadow: var(--shadow); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.3rem; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--navy);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--cream); color: var(--rose-text); font-family: var(--sans); font-size: 1.2rem; transition: transform .25s var(--ease);
+}
+.faq[open] summary::after { transform: rotate(45deg); }
+.faq summary:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; border-radius: var(--radius-sm); }
+.faq p { margin: 0; padding: 0 1.3rem 1.2rem; color: #4b5563; }
+@media (max-width: 620px) { .faq summary { font-size: 1rem; padding: 1rem; } .faq p { padding: 0 1rem 1rem; } }
+
 /* ---------- Sitemap page ---------- */
 .sitemap-grid { columns: 3 240px; column-gap: 1.5rem; }
 .sitemap-group { break-inside: avoid; margin-bottom: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.5rem; }
