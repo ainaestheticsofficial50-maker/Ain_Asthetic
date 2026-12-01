@@ -138,6 +138,9 @@ app.get('/sitemap.xml', (req, res) => {
     <loc>${xmlEscape(site.url + u.path)}</loc>
     <lastmod>${buildDate}</lastmod>
   </url>`);
+  // The site-wide CSP blocks the inline styles/script Chrome's XML viewer uses, which makes
+  // the file render as a wall of text. Nothing on this response needs them blocked.
+  res.set('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
