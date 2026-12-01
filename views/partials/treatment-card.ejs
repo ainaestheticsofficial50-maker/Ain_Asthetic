@@ -1,7 +1,7 @@
 <% const o = site.offerById[t.offer]; const price = site.priceFor(t.slug); %>
 <a class="t-card reveal" href="/treatments/<%= t.slug %>">
   <span class="t-card-media">
-    <img src="/img/<%= t.poster %>" alt="" loading="lazy">
+    <img src="/img/<%= t.poster %>" alt="<%= t.title %> at <%= site.shortName %>" loading="lazy">
     <% if (o) { %><span class="badge badge-offer"><%= o.badge %></span><% } %>
   </span>
   <span class="t-card-body">

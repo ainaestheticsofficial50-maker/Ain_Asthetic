@@ -50,7 +50,7 @@ app.use((req, res, next) => {
 });
 
 const pages = {
-  '/': { view: 'index', title: 'Skin, Hair & Laser Clinic in DHA Lahore' },
+  '/': { view: 'index', fullTitle: 'Ain Aesthetics & Medical Center | Skin, Hair & Laser Clinic in DHA Lahore', title: 'Skin, Hair & Laser Clinic in DHA Lahore', description: 'Ain Aesthetics & Medical Center, DHA Phase 8 Lahore: doctor-led HydraFacial, Botox, fillers, laser hair removal, PRP, exosomes and acne scar treatment. Call or WhatsApp 0310-6563444.' },
   '/treatments': { view: 'treatments', waText: 'Hi, I need advice on which treatment is right for me.', title: 'Treatments', description: 'HydraFacial, carbon laser, BioRePeel, Botox, RF microneedling, exosomes, hair PRP and laser hair removal in DHA Lahore.' },
   '/doctors': { view: 'doctors', waText: 'Hi, I would like to book a consultation with one of your doctors.', title: 'Our Doctors', description: 'Meet the dermatologists and aesthetic physicians at Ain Aesthetics & Medical Center, Lahore.' },
   '/prices': { view: 'prices', waText: 'Hi, I would like a price quote for a treatment.', title: 'Price List', description: 'Prices for HydraFacial, carbon laser, laser hair removal, Botox, fillers, PRP, exosomes, IV drips and more at Ain Aesthetics, DHA Lahore.' },
@@ -101,20 +101,23 @@ app.get('/robots.txt', (req, res) => {
 
 app.get('/favicon.ico', (req, res) => res.redirect(301, '/img/favicon.png'));
 
+// Date of this deploy, so search engines see when pages last changed.
+const buildDate = new Date().toISOString().slice(0, 10);
+
 app.get('/sitemap.xml', (req, res) => {
   const urls = [...Object.keys(pages), ...site.treatments.map((t) => `/treatments/${t.slug}`)]
-    .map((p) => `<url><loc>${site.url}${p === '/' ? '' : p}</loc></url>`)
+    .map((p) => `<url><loc>${site.url}${p}</loc><lastmod>${buildDate}</lastmod></url>`)
     .join('');
   res.type('application/xml').send(
     `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`
   );
 });
 
-app.use((req, res) => res.status(404).render('404', { title: 'Page not found' }));
+app.use((req, res) => res.status(404).render('404', { title: 'Page not found', noindex: true }));
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.set('Cache-Control', 'no-store').status(500).render('404', { title: 'Something went wrong', error: true });
+  res.set('Cache-Control', 'no-store').status(500).render('404', { title: 'Something went wrong', error: true, noindex: true });
 });
 
 app.listen(PORT, () => console.log(`Ain Aesthetics running at http://localhost:${PORT}`));

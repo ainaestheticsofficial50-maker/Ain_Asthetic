@@ -10,6 +10,9 @@ module.exports = {
     || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
     || 'http://localhost:3000',
 
+  // Google Search Console "HTML tag" verification code (just the content="..." value).
+  googleVerification: process.env.GOOGLE_SITE_VERIFICATION || '',
+
   phones: ['0310-6563444', '0322-6294982'],
   whatsapp: '923106563444',
   instagram: 'ainaestheticofficial',
@@ -361,6 +364,62 @@ m.treatmentBySlug = Object.fromEntries(m.treatments.map((t) => [t.slug, t]));
 m.resultById = Object.fromEntries(m.results.map((r) => [r.id, r]));
 m.categoryBySlug = Object.fromEntries(m.categories.map((c) => [c.slug, c]));
 m.founder = m.doctors.find((d) => /^Founder/.test(d.position || '')) || m.doctors[0];
+// schema.org data for search engines: the site name, the clinic, and on treatment
+// pages a breadcrumb trail. `page` is the template's locals.
+m.structuredData = (page) => {
+  const prices = m.priceGroups.flatMap((g) => g.items.map((i) => i.price));
+  const clinicId = `${m.url}/#clinic`;
+  const graph = [
+    {
+      '@type': 'WebSite',
+      '@id': `${m.url}/#website`,
+      url: `${m.url}/`,
+      name: m.shortName,
+      alternateName: [m.name, 'Ain Aesthetics Lahore', 'Ain Aesthetic'],
+      publisher: { '@id': clinicId },
+    },
+    {
+      '@type': ['MedicalClinic', 'MedicalBusiness'],
+      '@id': clinicId,
+      name: m.name,
+      alternateName: m.shortName,
+      url: `${m.url}/`,
+      logo: `${m.url}/img/logo.png`,
+      image: [`${m.url}/img/clinic-lounge.jpg`],
+      description: `${m.name} is a doctor-led skin, hair and laser clinic in DHA Phase 8, Lahore.`,
+      telephone: m.phones.map((p) => `+92${p.replace(/-/g, '').slice(1)}`),
+      priceRange: `${m.formatPrice(Math.min(...prices))} - ${m.formatPrice(Math.max(...prices))}`,
+      currenciesAccepted: 'PKR',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: m.address.lines.slice(0, 2).join(', '),
+        addressLocality: 'Lahore',
+        addressRegion: 'Punjab',
+        addressCountry: 'PK',
+      },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.address.mapQuery)}`,
+      medicalSpecialty: 'Dermatology',
+      sameAs: [`https://www.instagram.com/${m.instagram}`],
+      founder: { '@type': 'Person', name: m.founder.name },
+      employee: m.doctors.map((d) => ({ '@type': 'Physician', name: d.name, jobTitle: d.position })),
+      availableService: m.treatments.map((t) => ({
+        '@type': 'MedicalProcedure', name: t.title, url: `${m.url}/treatments/${t.slug}`,
+      })),
+    },
+  ];
+  const t = page && page.treatment;
+  if (t) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${m.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Treatments', item: `${m.url}/treatments` },
+        { '@type': 'ListItem', position: 3, name: t.title, item: `${m.url}/treatments/${t.slug}` },
+      ],
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+};
 m.formatPrice = (n) => `Rs ${n.toLocaleString('en-US')}`;
 // Price shown on a treatment page: the single linked price, or "From" the lowest of several.
 m.priceFor = (slug) => {
