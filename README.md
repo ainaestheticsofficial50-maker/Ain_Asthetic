@@ -36,7 +36,10 @@ Templates are in `views/` (shared header/footer in `views/partials/`), styles in
 | `/results` | Filterable before/after sliders and result posters |
 | `/offers` | Current promotions |
 | `/academy` | Aesthetics Training Academy: four CPD levels and enquiry |
-| `/contact` | Booking form, phone, WhatsApp, map |
+| `/prices` | Full price list |
+| `/contact` | WhatsApp and call both numbers, location and map |
+| `/site-map` | Every page, grouped (for visitors) |
+| `/sitemap.xml` | Same list for search engines, with page images; submit it in Google Search Console |
 
 ## Images
 

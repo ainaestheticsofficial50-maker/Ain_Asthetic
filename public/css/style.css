@@ -429,6 +429,16 @@ address { font-style: normal; }
 @media (max-width: 860px) { .price-groups { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .price-group { padding: 1.1rem 1rem .5rem; } .price-wa { width: 44px; height: 44px; } }
 
+/* ---------- Sitemap page ---------- */
+.sitemap-grid { columns: 3 240px; column-gap: 1.5rem; }
+.sitemap-group { break-inside: avoid; margin-bottom: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.5rem; }
+.sitemap-group h2 { font-size: 1.2rem; margin: 0 0 .6rem; }
+.sitemap-group ul { list-style: none; margin: 0; padding: 0; }
+.sitemap-group li { padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+.sitemap-group li:last-child { border-bottom: 0; }
+.sitemap-group a { color: var(--navy); }
+.footer-bottom a { color: inherit; }
+
 /* ---------- Inner page hero ---------- */
 .page-hero {
   padding: clamp(3rem, 8vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem); text-align: center;

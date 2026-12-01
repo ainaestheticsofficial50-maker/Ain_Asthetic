@@ -1,0 +1,32 @@
+<%- include('partials/head') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Find your way</p>
+    <h1>Sitemap</h1>
+    <p class="lead">Every page on the <%= site.name %> website.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container sitemap-grid">
+    <%
+      // One "Main pages" box, then one box per treatment category.
+      const main = sections.filter(sec => !sec.title.startsWith('Treatments: '));
+      const groups = [
+        { title: 'Main pages', urls: main.flatMap(sec => sec.urls) },
+        ...sections.filter(sec => sec.title.startsWith('Treatments: ')),
+      ];
+    %>
+    <% groups.forEach(sec => { %>
+      <div class="sitemap-group">
+        <h2><%= sec.title.replace(/^Treatments: /, '') %></h2>
+        <ul>
+          <% sec.urls.forEach(u => { %><li><a href="<%= u.path %>"><%= u.label %></a></li><% }) %>
+        </ul>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
