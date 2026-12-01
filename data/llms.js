@@ -9,14 +9,14 @@ module.exports = function llmsTxt(site) {
   add(
     `# ${site.name}`,
     '',
-    `> ${site.name} (${site.shortName}) is a doctor-led skin, hair and laser clinic in ${site.address.lines.join(', ')}. ` +
+    `> ${site.name} (${site.shortName}) is a doctor-led skin, hair and laser clinic in ${site.address.full}. ` +
       `It offers facials, peels, laser hair removal, Botox, fillers, PRP, exosomes, microneedling and IV drips, ` +
       `and runs a CPD aesthetics training academy. Bookings are by phone or WhatsApp.`,
     '',
     `- Founded by: ${site.founder.name} (${site.founder.position})`,
     `- Phone / WhatsApp: ${site.phones.join(', ')} (${site.phones.map(intl).join(', ')})`,
     `- WhatsApp chat: https://wa.me/${site.whatsapp}`,
-    `- Address: ${site.address.lines.join(', ')}`,
+    `- Address: ${site.address.full}`,
     `- Map: https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.mapQuery)}`,
     `- Instagram: https://www.instagram.com/${site.instagram}`,
     `- Prices are in Pakistani rupees (PKR); the doctor confirms the final plan and cost at consultation.`,

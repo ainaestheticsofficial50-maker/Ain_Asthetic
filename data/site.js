@@ -17,14 +17,18 @@ module.exports = {
   whatsapp: '923106563444',
   instagram: 'ainaestheticofficial',
   address: {
-    // NOTE: newer posters say "DHA Phase 6 Lahore". Confirm with the client.
+    // Confirmed by the client on 2026-12-01.
     lines: [
-      '20th Plaza, DHA Phase 8, Sector Y Entrance',
-      'Opposite Ring Road, near 5th Generation Sports Complex',
-      'Jamu Stop, Lahore',
+      'Y Block, 20th Plaza',
+      'Near 5th Generation Sport Complex',
+      'DHA Phase 8, Lahore, 54000',
     ],
+    full: 'Y Block, 20th Plaza, near 5th Generation Sport Complex, DHA Phase 8, Lahore, 54000',
+    street: 'Y Block, 20th Plaza, near 5th Generation Sport Complex, DHA Phase 8',
+    city: 'Lahore',
+    postalCode: '54000',
     short: 'DHA Lahore',
-    mapQuery: '20th Plaza DHA Phase 8 Sector Y Jamu Stop Lahore',
+    mapQuery: 'Y Block 20th Plaza DHA Phase 8 Lahore 54000',
   },
 
   // ---------------------------------------------------------------- Doctors
@@ -454,8 +458,9 @@ m.structuredData = (page) => {
       currenciesAccepted: 'PKR',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: m.address.lines.slice(0, 2).join(', '),
-        addressLocality: 'Lahore',
+        streetAddress: m.address.street,
+        addressLocality: m.address.city,
+        postalCode: m.address.postalCode,
         addressRegion: 'Punjab',
         addressCountry: 'PK',
       },
@@ -519,7 +524,7 @@ m.faqs = (() => {
   const list = [
     {
       q: `Where is ${m.shortName} located?`,
-      a: `${m.name} is at ${m.address.lines.join(', ')}. You can open the location in Google Maps from our contact page.`,
+      a: `${m.name} is at ${m.address.full}. You can open the location in Google Maps from our contact page.`,
     },
     {
       q: 'How do I book an appointment?',

@@ -58,7 +58,7 @@ const pages = {
   '/results': { view: 'results', waText: 'Hi, I saw your before & after results. Could you tell me which treatment would suit me?', title: 'Before & After Results', description: 'Real before and after results for acne scars, melasma, Botox and laser hair removal.' },
   '/offers': { view: 'offers', waText: site.waAbout('your current offers'), title: 'Current Offers', description: 'Limited-time offers on hair exosomes, PRP and Botox + RF microneedling.' },
   '/academy': { view: 'academy', waText: site.waAbout(`the ${site.academy.title}`), title: 'Aesthetics Training Academy', description: 'CPD-verified aesthetics training in DHA Lahore: four levels from foundation knowledge to advanced injectables and complication management.', ogImage: 'posters/training-academy.jpg' },
-  '/contact': { view: 'contact', title: 'Contact Us', description: 'Message Ain Aesthetics on WhatsApp or call 0310-6563444 / 0322-6294982. 20th Plaza, DHA Phase 8, Lahore.' },
+  '/contact': { view: 'contact', title: 'Contact Us', description: 'Message Ain Aesthetics on WhatsApp or call 0310-6563444 / 0322-6294982. Y Block, 20th Plaza, DHA Phase 8, Lahore.' },
 };
 
 // /contact?service=<treatment title> pre-fills the WhatsApp message with that treatment.
