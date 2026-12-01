@@ -197,7 +197,13 @@ if (chipNav && 'IntersectionObserver' in window) {
     chips.forEach((c) => {
       const on = c.getAttribute('href') === '#' + entry.target.id;
       c.classList.toggle('is-active', on);
-      if (on) c.scrollIntoView({ block: 'nearest', inline: 'center' });
+      // Centre the chip inside the row only. scrollIntoView would also scroll the page
+      // back up to the chip bar, which no longer follows the page.
+      if (on) {
+        const row = c.parentElement;
+        const offset = c.getBoundingClientRect().left - row.getBoundingClientRect().left;
+        row.scrollTo({ left: row.scrollLeft + offset - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+      }
     });
   }), { rootMargin: '-45% 0px -50% 0px' });
   chips.forEach((c) => { const sec = document.querySelector(c.getAttribute('href')); if (sec) spy.observe(sec); });
