@@ -39,7 +39,7 @@ Templates are in `views/` (shared header/footer in `views/partials/`), styles in
 | `/prices` | Full price list |
 | `/contact` | WhatsApp and call both numbers, location and map |
 | `/site-map` | Every page, grouped (for visitors) |
-| `/sitemap.xml` | Same list for search engines, with page images; submit it in Google Search Console |
+| `/sitemap.xml` | Same list for search engines; submit it in Google Search Console |
 
 ## Images
 

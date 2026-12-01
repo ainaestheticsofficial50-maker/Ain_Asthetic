@@ -105,19 +105,18 @@ app.get('/favicon.ico', (req, res) => res.redirect(301, '/img/favicon.png'));
 const buildDate = new Date().toISOString().slice(0, 10);
 
 // Sitemap in the order a visitor would explore the site: home, treatments (grouped by
-// category), then prices, offers, results, doctors, academy and contact. Each page lists
-// its main images for Google Images. /site-map shows the same list to visitors.
+// category), then prices, offers, results, doctors, academy and contact.
+// /site-map shows the same list to visitors.
 const xmlEscape = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function sitemapSections() {
-  const img = (file) => `${site.url}/img/${file}`;
   return [
-    { title: 'Home', urls: [{ path: '/', label: 'Home', images: [img('clinic-lounge.jpg')] }] },
+    { title: 'Home', urls: [{ path: '/', label: 'Home' }] },
     { title: 'Treatments', urls: [{ path: '/treatments', label: 'All treatments' }] },
     ...site.categories.map((c) => ({
       title: `Treatments: ${c.title}`,
       urls: site.treatments.filter((t) => t.category === c.slug)
-        .map((t) => ({ path: `/treatments/${t.slug}`, label: t.title, images: t.poster ? [img(t.poster)] : [] })),
+        .map((t) => ({ path: `/treatments/${t.slug}`, label: t.title })),
     })),
     {
       title: 'Clinic',
@@ -125,8 +124,8 @@ function sitemapSections() {
         { path: '/prices', label: 'Price list' },
         { path: '/offers', label: 'Current offers' },
         { path: '/results', label: 'Before & after results' },
-        { path: '/doctors', label: 'Our doctors', images: site.doctors.filter((d) => d.photo).map((d) => img(d.photo)) },
-        { path: '/academy', label: 'Training academy', images: [img(site.academy.poster)] },
+        { path: '/doctors', label: 'Our doctors' },
+        { path: '/academy', label: 'Training academy' },
         { path: '/contact', label: 'Contact us' },
         { path: '/site-map', label: 'Sitemap' },
       ],
@@ -135,19 +134,13 @@ function sitemapSections() {
 }
 
 app.get('/sitemap.xml', (req, res) => {
-  const body = sitemapSections().map((sec) => [
-    `\n  <!-- ${sec.title.replace(/-{2,}/g, '-')} -->`,
-    ...sec.urls.map((u) => [
-      '  <url>',
-      `    <loc>${xmlEscape(site.url + u.path)}</loc>`,
-      `    <lastmod>${buildDate}</lastmod>`,
-      ...(u.images || []).map((src) => `    <image:image><image:loc>${xmlEscape(src)}</image:loc></image:image>`),
-      '  </url>',
-    ].join('\n')),
-  ].join('\n')).join('\n');
+  const urls = sitemapSections().flatMap((sec) => sec.urls).map((u) => `  <url>
+    <loc>${xmlEscape(site.url + u.path)}</loc>
+    <lastmod>${buildDate}</lastmod>
+  </url>`);
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${body}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
 </urlset>
 `);
 });
