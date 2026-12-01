@@ -39,6 +39,7 @@ Templates are in `views/` (shared header/footer in `views/partials/`), styles in
 | `/prices` | Full price list |
 | `/contact` | WhatsApp and call both numbers, location and map |
 | `/site-map` | Every page, grouped (for visitors) |
+| `/llms.txt` | Markdown summary of the whole site for AI assistants (built from `data/site.js`) |
 | `/sitemap.xml` | Same list for search engines; submit it in Google Search Console |
 
 ## Images

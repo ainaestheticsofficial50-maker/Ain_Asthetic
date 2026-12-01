@@ -3,6 +3,7 @@ const express = require('express');
 const helmet = require('helmet');
 const compression = require('compression');
 const site = require('./data/site');
+const llmsTxt = require('./data/llms');
 
 const app = express();
 const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
@@ -98,6 +99,8 @@ app.get('/services', (req, res) => res.redirect(301, '/treatments'));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 });
+
+app.get('/llms.txt', (req, res) => res.type('text/plain; charset=utf-8').send(llmsTxt(site)));
 
 app.get('/favicon.ico', (req, res) => res.redirect(301, '/img/favicon.png'));
 
